@@ -67,6 +67,7 @@ footer a{text-decoration:none}
 .sheet-head .thumb{width:64px;height:82px}
 .sheet h3{font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:700;margin:2px 0 3px}
 .sheet p.desc{color:var(--muted);font-size:14.5px;line-height:1.55;margin:14px 0 18px}
+.desc[hidden] + .actions{margin-top:18px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 14px;border-radius:14px;font-weight:800;font-size:15.5px;text-decoration:none}
 .btn svg{width:19px;height:19px}
@@ -219,9 +220,10 @@ var RESOURCES = [
   { id:'flyer', kind:'image', label:'Flyer', title:'Arunachal Kiwi Flyer',
     desc:'A one-page snapshot of Arunachal Kiwi — varieties, the highland edge, orchard-to-market value chain and the 2047 vision.',
     meta:'Image · 1 page', src:'Arunachal-Kiwi-Flyer.jpg', file:'Arunachal-Kiwi-Flyer.jpg', downloadName:'Arunachal-Kiwi-Flyer.jpg', available:true },
-  { id:'video', kind:'video', label:'Video', title:'Kiwi Film',
+  { id:'video', kind:'video', label:'Video', title:'Arunachal Kiwi – The USP of Arunachal Pradesh',
     desc:'',
-    meta:'Video', src:'', poster:'', file:'', downloadName:'Kiwi-Film.mp4', available:false }
+    meta:'Film · 5 min 39 s · Hindi', src:'Arunachal-Kiwi-Film.mp4', poster:'kiwi-film-poster.jpg', thumb:'kiwi-film-thumb.jpg',
+    file:'Arunachal-Kiwi-Film.mp4', downloadName:'Arunachal-Kiwi-Film.mp4', available:true }
 ];
 
 var ICONS = {
@@ -234,7 +236,7 @@ function thumbHTML(r){
   if(r.kind==='book' && r.available) return '<img src="'+r.pages[0]+'" alt="" loading="lazy">';
   if(r.kind==='pages' && r.available) return '<img src="'+r.pagePath+'01.jpg" alt="" loading="lazy">';
   if(r.kind==='image' && r.available && r.src) return '<img src="'+r.src+'" alt="" loading="lazy">';
-  if(r.kind==='video' && r.available && r.poster) return '<img src="'+r.poster+'" alt="" loading="lazy">';
+  if(r.kind==='video' && r.available && (r.thumb||r.poster)) return '<img src="'+(r.thumb||r.poster)+'" alt="" loading="lazy">';
   return ICONS[r.kind];
 }
 
